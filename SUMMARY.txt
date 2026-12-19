@@ -1,1 +1,1 @@
-A client-side fix for DaCard 2.1.0's five-second stutter. Keeps texture cleanup active and limits the scan to card renderers.
+Targets a hitch that can repeat every five seconds in DaCard 2.1.0. Client-side only, with support for any card collection.
