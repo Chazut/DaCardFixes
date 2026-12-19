@@ -1,3 +1,8 @@
+# 1.1.0 — Fix DaCard startup on SPT 4.1.7
+
+- Added a server DLL that helps DaCard 2.1.0 select the correct Fence method at startup. Both original DaCard DLLs stay untouched.
+- The server fix stays inactive on SPT 4.1.6. The client stutter fix is unchanged.
+
 # 1.0.0 — Keep the five-second cleanup focused on cards
 
 - Track active card renderers across inspection copies and pooled models.

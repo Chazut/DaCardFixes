@@ -8,9 +8,11 @@ I ran into this while working on Tushonka Trading Cards. The timing was the clue
 
 **DaCard Stutter Fix** keeps track of active card models so DaCard can check those directly. The cleanup timer stays in place. DaCard can still free unused textures and rebuild them when you open a card again.
 
+**New in 1.1.0** — The ZIP also includes a server fix for DaCard 2.1.0 failing to start on **SPT 4.1.7**. The client fix is unchanged.
+
 - **Requires** [DaCard 2.1.0 by Guro](https://sp-mod.com/mod/3090/dacard) on **SPT 4.1**.
 - **Works with any DaCard collection.** You don't need Tushonka Trading Cards.
-- **Client only.** One DLL, no settings to tune and no changes to your profile or server.
+- **No settings to tune.** Keep your existing profiles and collections.
 
 You may still see a pause when loading new artwork or generating thumbnails.
 
@@ -18,15 +20,22 @@ Thanks to [Guro](https://github.com/gurobase/DaCard) for DaCard. This unofficial
 
 ### Installation
 
-1. Close the game and make sure the original **DaCard 2.1.0** client and server files are installed.
-2. Extract **DaCard-Stutter-Fix-1.0.0.zip** into the SPT game folder that contains `BepInEx`.
-3. Start the game and check the client log.
+1. Close the game and server. Make sure the original **DaCard 2.1.0** client and server files are installed.
+2. Extract **DaCard-Stutter-Fix-1.1.0.zip** into your SPT game folder. You can overwrite version 1.0.0 of this addon.
+3. Start the server, then the game.
 
-The ZIP adds one file at `BepInEx/plugins/DaCardStutterFix/DaCardStutterFix.dll`. Keep the original `DaCard.Client.dll` in place. Your collections and binders are ready to use without reimporting anything.
+**Running a separate server?** Install the `SPT_Runtime` folder only on the server and the `BepInEx` folder on each game client.
+
+The ZIP adds two files. Leave both original DaCard DLLs in place.
+
+- Client — `BepInEx/plugins/DaCardStutterFix/DaCardStutterFix.dll`
+- Server — `SPT_Runtime/user/mods/DaCardStutterFix/DaCardStutterFix.Server.dll`
 
 #### Check that it's active
 
-Open `BepInEx/LogOutput.log` and search for this line.
+On **SPT 4.1.7**, look for `DaCard 2.1.0 Fence compatibility fix active` in the server log. The server fix stays inactive on **4.1.6**.
+
+On the client, open `BepInEx/LogOutput.log` and search for this line.
 
 ```text
 DaCard 2.1.0 texture fix active. Cleanup checks active card renderers only.
@@ -34,13 +43,15 @@ DaCard 2.1.0 texture fix active. Cleanup checks active card renderers only.
 
 #### Uninstall
 
-Close the game and remove the `BepInEx/plugins/DaCardStutterFix` folder. DaCard will use its original cleanup the next time you launch the game.
+Close the game and server and remove both `DaCardStutterFix` folders listed above. Removing the server fix can bring back the startup error on SPT 4.1.7.
 
 ### How it works
 
 DaCard can display several copies of a card, including a separate model in the inspection window. Before freeing a texture, it needs to know whether any of those copies still use it.
 
 The addon tracks card models as they appear, disappear or get reused. During cleanup, DaCard reads the current materials on those models and checks the front and back textures as usual. The change only affects the renderer search inside DaCard's texture check.
+
+SPT 4.1.7 added a second method with the same name for generating Fence's offers. DaCard 2.1.0 can't tell them apart at startup. The server addon points DaCard to the right method in memory.
 
 #### What I tested
 
@@ -50,7 +61,7 @@ I also checked the patch against the original DaCard 2.1.0 client DLL. These tes
 
 ### Troubleshooting
 
-#### The activation line is missing
+#### The client activation line is missing
 
 Check that the DLL is in the folder shown under **Installation**. Look for `DaCard Stutter Fix` in the client log. The addon skips unsupported versions and detects the earlier custom client that already included this fix. If you're using that build, restore Guro's original 2.1.0 client before installing this addon.
 

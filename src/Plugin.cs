@@ -5,7 +5,7 @@ using HarmonyLib;
 
 namespace DaCardStutterFix;
 
-[BepInPlugin(Id, "DaCard Stutter Fix", "1.0.0")]
+[BepInPlugin(Id, "DaCard Stutter Fix", "1.1.0")]
 [BepInDependency(DaCardId, BepInDependency.DependencyFlags.HardDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {

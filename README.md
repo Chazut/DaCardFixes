@@ -1,18 +1,29 @@
 # DaCard Stutter Fix
 
-A small, unofficial BepInEx client plugin by Chazut for [Guro's DaCard 2.1.0](https://sp-mod.com/mod/3090/dacard) on SPT 4.1. It targets a recurring hitch that can follow loading or inspecting cards. It works independently of the installed collections.
+An unofficial addon by Chazut for [Guro's DaCard 2.1.0](https://sp-mod.com/mod/3090/dacard) on SPT 4.1. The client plugin targets a recurring hitch after loading or inspecting cards in any collection. Version 1.1.0 also fixes a server startup error on SPT 4.1.7.
 
 ## Installation
 
-1. Install the original DaCard 2.1.0 client and server components.
-2. Extract the **release ZIP** into the SPT game directory. Check for `BepInEx/plugins/DaCardStutterFix/DaCardStutterFix.dll`.
-3. Restart the game client. Check `BepInEx/LogOutput.log` for `DaCard 2.1.0 texture fix active`.
+1. Close the game and server. Install the original DaCard 2.1.0 client and server components.
+2. Extract the **release ZIP** into the SPT game directory. If you run a separate server, install the `SPT_Runtime` folder only on the server and the `BepInEx` folder on each game client.
+3. Start the server, then the game. Check the logs for the messages below.
 
-Leave `DaCard.Client.dll` in place. If you have the earlier custom client with the fix built in, switch back to Guro's original 2.1.0 client before using the addon. The plugin recognizes that custom build and skips it.
+| Component | Installed file | Log message |
+| --- | --- | --- |
+| Client | `BepInEx/plugins/DaCardStutterFix/DaCardStutterFix.dll` | `DaCard 2.1.0 texture fix active` in `BepInEx/LogOutput.log` |
+| Server | `SPT_Runtime/user/mods/DaCardStutterFix/DaCardStutterFix.Server.dll` | `DaCard 2.1.0 Fence compatibility fix active` in the server log on SPT 4.1.7 |
 
-To uninstall, remove the `DaCardStutterFix` folder and restart the game. There are no server files, profile edits or collection imports.
+Keep both original DaCard DLLs in place. If you have the earlier custom client with the fix built in, switch back to Guro's original 2.1.0 client before using the addon. The plugin recognizes that custom build and skips it.
+
+To uninstall, stop the game and server and remove both `DaCardStutterFix` folders listed above. This also removes the startup fix on SPT 4.1.7. The addon leaves profiles and collections untouched.
 
 ## What changes
+
+### Server startup
+
+SPT 4.1.7 added a second overload of `FenceService.CreateAssorts`. DaCard 2.1.0 looks up the method by name, which now matches both overloads. The server addon directs that lookup to the three-parameter method that handles all offers. It stays inactive on SPT 4.1.6.
+
+### Client texture cleanup
 
 DaCard's [CardLayers.Tick](https://github.com/gurobase/DaCard/blob/e4187565b5fe717915a4e25a2e62d0e9b505cbb5/src/DaCard.Client/CardLayers.cs) runs a cleanup check every five seconds. When there are idle candidates or previously released stacks, it checks which textures are still in use. The original implementation enumerates all loaded renderers, including unrelated objects in the raid.
 
@@ -25,7 +36,7 @@ The addon checks the DaCard version, method signatures and both call sites. It e
 
 ## Build and checks
 
-Use Windows, a recent .NET SDK, the .NET Framework 4.7.2 targeting pack or equivalent reference assemblies, and an SPT 4.1 installation. From PowerShell in this repository, run
+Use Windows, the .NET 10 SDK, the .NET Framework 4.7.2 targeting pack or equivalent reference assemblies, and SPT 4.1.6 or 4.1.7 with the original DaCard 2.1.0 installed. From PowerShell in this repository, run
 
 ```powershell
 .\build.ps1 -SptRoot 'C:\Games\SPT-4.1' -Test
@@ -33,7 +44,9 @@ Use Windows, a recent .NET SDK, the .NET Framework 4.7.2 targeting pack or equiv
 
 The script writes the release ZIP under `artifacts` and leaves the game directory untouched. If necessary, pass `-DaCardDll` with the path to an original 2.1.0 client for the compatibility check.
 
-The first check exercises Harmony with simulated Unity objects and 20,000 unrelated renderers. It covers activation, repeated application, clones, pooling, material replacement, destroyed components, errors and patch removal. The second runs the compiled addon's transpilers against the real client's method instructions and checks BepInEx metadata. Neither test launches the game or measures frame times.
+The client checks exercise Harmony with simulated Unity objects and 20,000 unrelated renderers. They cover activation, repeated application, clones, pooling, material replacement, destroyed components, errors and patch removal. They also run the transpilers against DaCard's client instructions and check BepInEx metadata.
+
+The server check loads the installed DaCard server DLL in a separate process. On SPT 4.1.7 it reproduces the ambiguous lookup, applies the fix and verifies the target. On 4.1.6 it checks that the original lookup still runs. These checks do not launch the game or measure frame times.
 
 ## In-game verification
 

@@ -1,1 +1,1 @@
-Targets a hitch that can repeat every five seconds in DaCard 2.1.0. Client-side only, with support for any card collection.
+Targets a recurring hitch in DaCard 2.1.0 and fixes a server startup error on SPT 4.1.7. Works with any card collection.
