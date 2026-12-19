@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="0Harmony" HintPath="$(Core)\0Harmony.dll" Private="false" />
+    <Compile Include="..\src\CardTracker.cs" Link="CardTracker.cs" />
+    <Compile Include="..\src\Hooks.cs" Link="Hooks.cs" />
+  </ItemGroup>
+</Project>
