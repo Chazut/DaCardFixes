@@ -69,3 +69,7 @@ Both test suites verify that missing, older, newer and inconsistent DaCard versi
 ## Credits
 
 DaCard and its renderer are by [Guro](https://github.com/gurobase/DaCard). This separate addon contains no DaCard binaries, assets or collections.
+
+## License
+
+DaCard Fixes is distributed under the [MIT License](LICENSE). Copyright (c) 2026 Chazut. DaCard and its assets remain under their own licenses.

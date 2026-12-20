@@ -41,12 +41,18 @@ $null = New-Item -ItemType Directory -Force -Path $artifacts
 $zip = Join-Path $artifacts "DaCardFixes-$version.zip"
 $entry = 'BepInEx/plugins/DaCardFixes/DaCardFixes.dll'
 $serverEntry = 'SPT_Runtime/user/mods/DaCardFixes/DaCardFixes.Server.dll'
+$license = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot 'LICENSE')).Path
 $stream = [System.IO.File]::Create($zip)
 try {
     $archive = [System.IO.Compression.ZipArchive]::new($stream, [System.IO.Compression.ZipArchiveMode]::Create)
     try {
         $null = [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $dll, $entry)
         $null = [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $serverDll, $serverEntry)
+        # Either component can be installed on a separate machine.
+        foreach ($component in @($entry, $serverEntry)) {
+            $notice = $component.Substring(0, $component.LastIndexOf('/') + 1) + 'LICENSE.txt'
+            $null = [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $license, $notice)
+        }
     }
     finally { $archive.Dispose() }
 }

@@ -24,6 +24,8 @@ var addonInfo = Activator.CreateInstance(addonType);
 if (addonType.GetProperty("Name")!.GetValue(addonInfo) as string != "DaCard Fixes" ||
     addonType.GetProperty("ModGuid")!.GetValue(addonInfo) as string != "com.chazut.dacardfixes")
     throw new Exception("Unexpected server display name or mod ID");
+if (addonType.GetProperty("License")!.GetValue(addonInfo) as string != "MIT")
+    throw new Exception("Expected MIT in the SPT mod metadata");
 const string module = "DaCardFixes.Fence";
 VersionChecks.RejectMismatches(addon, card, module);
 var metadata = card.GetType("DaCard.Server.ModMetadata", true)!;

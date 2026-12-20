@@ -8,6 +8,8 @@
     <Product>DaCard Fixes</Product>
     <AssemblyTitle>DaCard Fixes</AssemblyTitle>
     <Authors>Chazut</Authors>
+    <Copyright>Copyright (c) 2026 Chazut</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
   <Target Name="CheckSpt" BeforeTargets="ResolveReferences">

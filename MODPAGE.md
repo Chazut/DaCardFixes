@@ -27,7 +27,7 @@ Thanks to [Guro](https://github.com/gurobase/DaCard) for DaCard. This unofficial
 
 **Running a separate server?** Install the `SPT_Runtime` folder only on the server and the `BepInEx` folder on each game client.
 
-The ZIP adds two files. Leave both original DaCard DLLs in place.
+DaCard Fixes is released under the MIT License. The ZIP includes a copy of `LICENSE.txt` alongside each addon DLL. Leave both original DaCard DLLs in place.
 
 - Client — `BepInEx/plugins/DaCardFixes/DaCardFixes.dll`
 - Server — `SPT_Runtime/user/mods/DaCardFixes/DaCardFixes.Server.dll`
