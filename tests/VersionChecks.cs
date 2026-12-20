@@ -17,7 +17,7 @@ internal static class VersionChecks
         {
             var warnings = new List<string>();
             if (Load(entry, candidate, declared, warnings.Add) != null ||
-                warnings.Count != 1 || !warnings[0].Contains("disabled") || !warnings[0].Contains("2.1.0"))
+                warnings.Count != 1 || !warnings[0].Contains("DaCard Fixes disabled") || !warnings[0].Contains("2.1.0"))
                 throw new Exception("Expected a disabled warning for " + declared + " / " + candidate?.FullName);
             AssertUnloaded(module);
         }

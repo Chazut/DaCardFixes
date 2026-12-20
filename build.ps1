@@ -38,7 +38,7 @@ if ([System.Reflection.AssemblyName]::GetAssemblyName($serverDll).Version.ToStri
 }
 $artifacts = Join-Path $PSScriptRoot 'artifacts'
 $null = New-Item -ItemType Directory -Force -Path $artifacts
-$zip = Join-Path $artifacts "DaCard-Stutter-Fix-$version.zip"
+$zip = Join-Path $artifacts "DaCard-Fixes-$version.zip"
 $entry = 'BepInEx/plugins/DaCardStutterFix/DaCardStutterFix.dll'
 $serverEntry = 'SPT_Runtime/user/mods/DaCardStutterFix/DaCardStutterFix.Server.dll'
 $stream = [System.IO.File]::Create($zip)

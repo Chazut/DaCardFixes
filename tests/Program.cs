@@ -45,6 +45,8 @@ internal static class Program
         var declared = targetPlugin.GetType().GetProperty("Version").GetValue(targetPlugin).ToString();
         Check((string)dependency[0].Value == (string)targetPlugin.GetType().GetProperty("GUID").GetValue(targetPlugin), "Wrong dependency GUID");
         Check((string)dependency[1].Value == "2.1.0", "Wrong BepInEx minimum version");
+        Check((string)plugin[0].Value == "com.chazut.dacardstutterfix", "Client ID changed");
+        Check((string)plugin[1].Value == "DaCard Fixes", "Unexpected client display name");
         Check((string)plugin[2].Value == mod.GetName().Version.ToString(3), "Inconsistent addon version");
         const string module = "DaCardStutterFix.Textures";
         VersionChecks.RejectMismatches(mod, client, module);

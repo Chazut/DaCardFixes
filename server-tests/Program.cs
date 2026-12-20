@@ -17,6 +17,11 @@ context.Resolving += (_, name) =>
 var server = context.LoadFromAssemblyPath(Path.Combine(runtime, "SPTarkov.Server.Core.dll"));
 var card = context.LoadFromAssemblyPath(Path.Combine(cardFolder, "DaCard.Server.dll"));
 var addon = context.LoadFromAssemblyPath(Path.GetFullPath(args[1]));
+var addonType = addon.GetType("DaCardStutterFix.Server.ModMetadata", true)!;
+var addonInfo = Activator.CreateInstance(addonType);
+if (addonType.GetProperty("Name")!.GetValue(addonInfo) as string != "DaCard Fixes" ||
+    addonType.GetProperty("ModGuid")!.GetValue(addonInfo) as string != "com.chazut.dacardstutterfix")
+    throw new Exception("Unexpected server display name or mod ID");
 const string module = "DaCardStutterFix.Fence";
 VersionChecks.RejectMismatches(addon, card, module);
 var metadata = card.GetType("DaCard.Server.ModMetadata", true)!;

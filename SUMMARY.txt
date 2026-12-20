@@ -1,1 +1,1 @@
-Targets a recurring hitch in DaCard 2.1.0 and fixes a server startup error on SPT 4.1.7. Works with any card collection.
+Fixes DaCard 2.1.0 startup on SPT 4.1.7 and reduces five-second stutters after inspecting cards. Works with any collection.

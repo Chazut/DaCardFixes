@@ -9,7 +9,7 @@ namespace DaCardStutterFix.Server;
 public record ModMetadata : IModMetadata
 {
     public string ModGuid { get; init; } = VersionGate.Id;
-    public string Name { get; init; } = "DaCard Stutter Fix";
+    public string Name { get; init; } = VersionGate.DisplayName;
     public string Author { get; init; } = "Chazut";
     public List<string>? Contributors { get; init; }
     public SemanticVersioning.Version Version { get; init; } = new("1.0.0");
@@ -36,7 +36,7 @@ public sealed class FenceCompatibility(ISptLogger<FenceCompatibility> logger, IR
         }
         catch (Exception ex)
         {
-            logger.Error("Could not enable DaCard Stutter Fix. Keeping DaCard's original Fence lookup.", ex);
+            logger.Error($"Could not enable {VersionGate.DisplayName}. Keeping DaCard's original Fence lookup.", ex);
         }
         return Task.CompletedTask;
     }

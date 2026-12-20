@@ -11,6 +11,8 @@ namespace DaCardStutterFix;
 // Linked into both entry points. Neither has a static reference to the patch assembly.
 internal static class VersionGate
 {
+    internal const string DisplayName = "DaCard Fixes";
+    // Keep the original mod ID and DLL paths so updates replace the existing installation.
     internal const string Id = "com.chazut.dacardstutterfix";
     internal const string DaCardId = "com.guro.dacard";
     internal const string Required = "2.1.0";
@@ -27,7 +29,7 @@ internal static class VersionGate
         var binary = card?.GetName();
         if (declared != Required || binary?.Name != Target || binary.Version != BinaryVersion)
         {
-            warn($"DaCard Stutter Fix disabled. Requires {Target} {Required} (DLL {BinaryVersion}). " +
+            warn($"{DisplayName} disabled. Requires {Target} {Required} (DLL {BinaryVersion}). " +
                  $"Detected {declared ?? "unknown"} ({binary?.Name ?? "missing"} {binary?.Version?.ToString() ?? "unknown"}).");
             return null;
         }
@@ -35,7 +37,7 @@ internal static class VersionGate
 #if NETFRAMEWORK
         if (card!.GetType("DaCard.Client.CardTextureUsage") != null)
         {
-            warn("DaCard Stutter Fix disabled. This client already contains the local texture fix.");
+            warn($"{DisplayName} disabled. This client already contains the local texture fix.");
             return null;
         }
 #endif
@@ -48,7 +50,7 @@ internal static class VersionGate
     {
         var entry = typeof(VersionGate).Assembly;
         using var stream = entry.GetManifestResourceStream("Patch.dll")
-            ?? throw new InvalidDataException("Missing embedded DaCard Stutter Fix module.");
+            ?? throw new InvalidDataException($"Missing embedded {DisplayName} module.");
 #if NETFRAMEWORK
         using var reader = new BinaryReader(stream);
         return Assembly.Load(reader.ReadBytes(checked((int)stream.Length)));

@@ -5,6 +5,8 @@
     <Core>$(SptRoot)\BepInEx\core</Core>
     <Managed>$(SptRoot)\EscapeFromTarkov_Data\Managed</Managed>
     <Version>1.0.0</Version>
+    <Product>DaCard Fixes</Product>
+    <AssemblyTitle>DaCard Fixes</AssemblyTitle>
     <Authors>Chazut</Authors>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>

@@ -4,7 +4,7 @@ using BepInEx.Bootstrap;
 
 namespace DaCardStutterFix;
 
-[BepInPlugin(VersionGate.Id, "DaCard Stutter Fix", "1.0.0")]
+[BepInPlugin(VersionGate.Id, VersionGate.DisplayName, "1.0.0")]
 [BepInDependency(VersionGate.DaCardId, VersionGate.Required)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -31,7 +31,7 @@ public sealed class Plugin : BaseUnityPlugin
         }
         catch (Exception ex)
         {
-            Logger.LogError("Could not enable DaCard Stutter Fix. Keeping DaCard's original cleanup. " + ex);
+            Logger.LogError($"Could not enable {VersionGate.DisplayName}. Keeping DaCard's original cleanup. " + ex);
         }
     }
 }

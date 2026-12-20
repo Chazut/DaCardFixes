@@ -1,12 +1,13 @@
-## DaCard Stutter Fix {.tabset}
+## DaCard Fixes {.tabset}
 
 ### Overview
 
-**You close your binder, head into a raid and get a tiny freeze every five seconds. Sound familiar?**
+**DaCard Fixes** addresses two issues in DaCard 2.1.0.
 
-I ran into this while working on Tushonka Trading Cards. The timing was the clue. DaCard checks every five seconds for card textures it can release. When it needs to find out which ones are still in use, it can end up searching every loaded renderer in the raid.
+- **Server startup on SPT 4.1.7.** DaCard can fail to load when it tries to register Fence offers. The server fix points it to the correct method.
+- **Five-second stutters on the client.** After you inspect a card or open a binder, DaCard can scan every renderer in a raid during texture cleanup. The client fix limits that search to active card models.
 
-**DaCard Stutter Fix** keeps track of active card models so DaCard can check those directly. The cleanup timer stays in place. DaCard can still free unused textures and rebuild them when you open a card again.
+I first noticed the stutter while working on [Tushonka Trading Cards](https://github.com/Chazut/TushonkaTradingCards). The cleanup timer stays in place. DaCard can still free unused textures and rebuild them when you open a card again.
 
 The client and server each check their local DaCard version before loading their fix. If you update DaCard, the affected fix stays off until you install a compatible release.
 
@@ -21,12 +22,12 @@ Thanks to [Guro](https://github.com/gurobase/DaCard) for DaCard. This unofficial
 ### Installation
 
 1. Close the game and server. Make sure the original **DaCard 2.1.0** client and server files are installed.
-2. Extract **DaCard-Stutter-Fix-1.0.0.zip** into your SPT game folder.
+2. Extract **DaCard-Fixes-1.0.0.zip** into your SPT game folder.
 3. Start the server, then the game.
 
 **Running a separate server?** Install the `SPT_Runtime` folder only on the server and the `BepInEx` folder on each game client.
 
-The ZIP adds two files. Leave both original DaCard DLLs in place.
+The ZIP adds two files. Their original `DaCardStutterFix` names let you overwrite an earlier build. Leave both original DaCard DLLs in place.
 
 - Client — `BepInEx/plugins/DaCardStutterFix/DaCardStutterFix.dll`
 - Server — `SPT_Runtime/user/mods/DaCardStutterFix/DaCardStutterFix.Server.dll`
@@ -63,11 +64,11 @@ I also checked the patch against the original DaCard 2.1.0 client DLL. These tes
 
 #### The addon is listed but the fix is disabled
 
-BepInEx and SPT can list the version checker even when the fix stays off. Look for `DaCard Stutter Fix disabled` in the relevant log. The checker requires DaCard **2.1.0** and DLL version **2.1.0.0**. BepInEx may also report a missing or outdated dependency before the client check runs.
+BepInEx and SPT can list the version checker even when the fix stays off. Look for `DaCard Fixes disabled` in the relevant log. The checker requires DaCard **2.1.0** and DLL version **2.1.0.0**. BepInEx may also report a missing or outdated dependency before the client check runs.
 
 #### The client activation line is missing
 
-Check that the DLL is in the folder shown under **Installation**. Look for `DaCard Stutter Fix` in the client log. The addon skips unsupported versions and detects the earlier custom client that already included this fix. If you're using that build, restore Guro's original 2.1.0 client before installing this addon.
+Check that the DLL is in the folder shown under **Installation**. Look for `DaCard Fixes` in the client log. The addon skips unsupported versions and detects the earlier custom client that already included this fix. If you're using that build, restore Guro's original 2.1.0 client before installing this addon.
 
 #### The hitch came back
 

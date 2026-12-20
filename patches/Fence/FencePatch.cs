@@ -24,7 +24,7 @@ internal static class FencePatch
         var lookup = patch.GetMethod("GetTargetMethod", Methods | BindingFlags.DeclaredOnly, Type.EmptyTypes);
         if (create?.ReturnType != typeof(CreateFenceAssortsResult) || lookup?.ReturnType != typeof(MethodBase)
             || patch.GetMethod("Postfix", BindingFlags.Public | BindingFlags.Static, [create.ReturnType]) == null)
-            throw new MissingMethodException("Unexpected Fence or DaCard signature. Check DaCard Stutter Fix compatibility.");
+            throw new MissingMethodException("Unexpected Fence or DaCard signature. Check DaCard Fixes compatibility.");
 
         if (Harmony.GetPatchInfo(lookup)?.Owners.Contains(owner) == true)
             return false;
