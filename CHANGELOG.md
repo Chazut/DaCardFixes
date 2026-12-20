@@ -1,17 +1,7 @@
-# 1.1.1 — Keep unsupported DaCard versions unpatched
-
-- Check the declared DaCard version and DLL version independently on each client and server.
-- Keep each Harmony module unloaded unless DaCard 2.1.0 and its matching DLL are present. Log detected versions when a check fails.
-- Keep the same two installation paths and the existing protection against applying the texture fix twice.
-
-# 1.1.0 — Fix DaCard startup on SPT 4.1.7
-
-- Added a server DLL that helps DaCard 2.1.0 select the correct Fence method at startup. Both original DaCard DLLs stay untouched.
-- The server fix stays inactive on SPT 4.1.6. The client stutter fix is unchanged.
-
-# 1.0.0 — Keep the five-second cleanup focused on cards
+# 1.0.0 — Focus texture cleanup on cards and fix Fence startup on SPT 4.1.7
 
 - Track active card renderers across inspection copies and pooled models.
 - Preserve DaCard's existing texture release, rebuild and foil handling.
-- Skip incompatible clients and the earlier build with the fix included.
 - Return to the original scan for the session if card tracking fails.
+- Help DaCard select the correct Fence method on SPT 4.1.7. Leave the original lookup in place on SPT 4.1.6.
+- Load each fix only when both the declared DaCard version and the DLL match 2.1.0. Skip custom clients that already include the texture fix.

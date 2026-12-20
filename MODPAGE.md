@@ -8,7 +8,7 @@ I ran into this while working on Tushonka Trading Cards. The timing was the clue
 
 **DaCard Stutter Fix** keeps track of active card models so DaCard can check those directly. The cleanup timer stays in place. DaCard can still free unused textures and rebuild them when you open a card again.
 
-**New in 1.1.1** — The client and server each check their local DaCard version before loading their fix. If you update DaCard, the affected fix stays off until you install a compatible release.
+The client and server each check their local DaCard version before loading their fix. If you update DaCard, the affected fix stays off until you install a compatible release.
 
 - **Requires** [DaCard 2.1.0 by Guro](https://sp-mod.com/mod/3090/dacard) on **SPT 4.1**.
 - **Works with any DaCard collection.** You don't need Tushonka Trading Cards.
@@ -21,7 +21,7 @@ Thanks to [Guro](https://github.com/gurobase/DaCard) for DaCard. This unofficial
 ### Installation
 
 1. Close the game and server. Make sure the original **DaCard 2.1.0** client and server files are installed.
-2. Extract **DaCard-Stutter-Fix-1.1.1.zip** into your SPT game folder. You can overwrite versions 1.0.0 and 1.1.0 of this addon.
+2. Extract **DaCard-Stutter-Fix-1.0.0.zip** into your SPT game folder.
 3. Start the server, then the game.
 
 **Running a separate server?** Install the `SPT_Runtime` folder only on the server and the `BepInEx` folder on each game client.

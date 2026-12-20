@@ -4,7 +4,7 @@ using BepInEx.Bootstrap;
 
 namespace DaCardStutterFix;
 
-[BepInPlugin(VersionGate.Id, "DaCard Stutter Fix", "1.1.1")]
+[BepInPlugin(VersionGate.Id, "DaCard Stutter Fix", "1.0.0")]
 [BepInDependency(VersionGate.DaCardId, VersionGate.Required)]
 public sealed class Plugin : BaseUnityPlugin
 {
