@@ -2,6 +2,12 @@
 
 An unofficial addon by Chazut for [Guro's DaCard 2.1.0](https://sp-mod.com/mod/3090/dacard) on SPT 4.1. The client plugin reduces the five-second stutter after loading or inspecting cards in any collection. The server component fixes the Fence error that prevents DaCard from loading on SPT 4.1.7.
 
+## Why I made this addon
+
+I hadn't seen any recent news from Guro, DaCard's author, so I made these fixes to help players keep using DaCard while we wait for an update. Both fixes run in memory and leave Guro's original files untouched.
+
+**DaCard Fixes automatically disables itself when you update DaCard beyond 2.1.0.** The client and server check their own versions at startup. If you update just one side, only the fix on that side turns off.
+
 ## Installation
 
 1. Close the game and server. Install the original DaCard 2.1.0 client and server components.
