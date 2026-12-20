@@ -40,21 +40,28 @@ internal static class Program
         var metadata = mod.GetType("DaCardStutterFix.Plugin", true).GetCustomAttributesData();
         var plugin = metadata.Single(a => a.AttributeType.Name == "BepInPlugin").ConstructorArguments;
         var dependency = metadata.Single(a => a.AttributeType.Name == "BepInDependency").ConstructorArguments;
-        var targetPlugin = client.GetType("DaCard.Client.Plugin", true).GetCustomAttributesData()
-            .Single(a => a.AttributeType.Name == "BepInPlugin").ConstructorArguments;
-        Check((string)dependency[0].Value == (string)targetPlugin[0].Value, "Wrong dependency GUID");
+        var targetPlugin = client.GetType("DaCard.Client.Plugin", true).GetCustomAttributes(false)
+            .Single(a => a.GetType().Name == "BepInPlugin");
+        var declared = targetPlugin.GetType().GetProperty("Version").GetValue(targetPlugin).ToString();
+        Check((string)dependency[0].Value == (string)targetPlugin.GetType().GetProperty("GUID").GetValue(targetPlugin), "Wrong dependency GUID");
+        Check((string)dependency[1].Value == "2.1.0", "Wrong BepInEx minimum version");
         Check((string)plugin[2].Value == mod.GetName().Version.ToString(3), "Inconsistent addon version");
-        var type = mod.GetType("DaCardStutterFix.Hooks", true);
+        const string module = "DaCardStutterFix.Textures";
+        VersionChecks.RejectMismatches(mod, client, module);
+        var warnings = new List<string>();
+        var patchModule = VersionChecks.Load(mod, client, declared, warnings.Add);
         const BindingFlags flags = BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public;
-        var supportArgs = new object[] { new Version((string)targetPlugin[2].Value), client, null };
-        var supported = (bool)type.GetMethod("Supports", flags).Invoke(null, supportArgs);
         if (args.Length > 3 && args[3] == "skip")
         {
-            Check(!supported && supportArgs[2].ToString().Contains("already contains"), "Duplicate fix not detected");
-            Console.WriteLine("PASS - " + supportArgs[2]);
+            Check(patchModule == null && warnings.Single().Contains("already contains"), "Duplicate fix not detected");
+            VersionChecks.AssertUnloaded(module);
+            Console.WriteLine("PASS - " + warnings[0]);
             return;
         }
-        Check(supported, "Unexpected version or patched build");
+        Check(patchModule?.GetName().Name == module && warnings.Count == 0, "Unexpected version or patched build");
+        var type = patchModule.GetType("DaCardStutterFix.Hooks", true);
+        Check(type.GetMethod("Install", new[] { typeof(string), typeof(Assembly), typeof(Type) }) != null, "Missing entry point");
+        type.GetMethod("Bind", flags).Invoke(null, new object[] { mod.GetType("DaCardStutterFix.CardTracker", true) });
         var methods = new[]
         {
             client.GetType("DaCard.Client.CardRegistry", true).GetMethod("Apply", flags),

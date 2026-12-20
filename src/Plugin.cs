@@ -1,36 +1,33 @@
 using System;
 using BepInEx;
 using BepInEx.Bootstrap;
-using HarmonyLib;
 
 namespace DaCardStutterFix;
 
-[BepInPlugin(Id, "DaCard Stutter Fix", "1.1.0")]
-[BepInDependency(DaCardId, BepInDependency.DependencyFlags.HardDependency)]
+[BepInPlugin(VersionGate.Id, "DaCard Stutter Fix", "1.1.1")]
+[BepInDependency(VersionGate.DaCardId, VersionGate.Required)]
 public sealed class Plugin : BaseUnityPlugin
 {
-    internal const string Id = "com.chazut.dacardstutterfix";
-    private const string DaCardId = "com.guro.dacard";
-
     private void Awake()
     {
         try
         {
-            if (!Chainloader.PluginInfos.TryGetValue(DaCardId, out var mod) || mod.Instance == null)
+            if (!Chainloader.PluginInfos.TryGetValue(VersionGate.DaCardId, out var mod) || mod.Instance == null)
             {
                 Logger.LogWarning("DaCard is unavailable. No changes applied.");
                 return;
             }
 
             var assembly = mod.Instance.GetType().Assembly;
-            if (!Hooks.Supports(mod.Metadata.Version, assembly, out var reason))
-            {
-                Logger.LogWarning(reason + " No changes applied.");
-                return;
-            }
+            var patch = VersionGate.Load(assembly, mod.Metadata?.Version?.ToString(), message => Logger.LogWarning(message));
+            if (patch == null) return;
 
-            Hooks.Install(new Harmony(Id), assembly, message => Logger.LogError(message));
-            Logger.LogInfo("DaCard 2.1.0 texture fix active. Cleanup checks active card renderers only.");
+            // Unity must discover the component on startup for cloned card models.
+            // Tracking stays off until both Harmony patches have succeeded.
+            patch.GetType("DaCardStutterFix.Hooks", true).GetMethod("Install")
+                .Invoke(null, new object[] { VersionGate.Id, assembly, typeof(CardTracker) });
+            CardTracker.StartTracking(message => Logger.LogError(message));
+            Logger.LogInfo($"DaCard {VersionGate.Required} texture fix active. Cleanup checks active card renderers only.");
         }
         catch (Exception ex)
         {

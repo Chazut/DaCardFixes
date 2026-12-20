@@ -14,24 +14,19 @@ internal static class Hooks
     private static readonly MethodInfo Setter = typeof(Renderer).GetProperty(nameof(Renderer.sharedMaterials)).SetMethod;
     private static readonly MethodInfo FindAll = ((Func<Renderer[]>)Resources.FindObjectsOfTypeAll<Renderer>).Method;
 
-    internal static bool Supports(Version version, Assembly client, out string reason)
+    private static MethodInfo assign;
+    private static MethodInfo snapshot;
+
+    internal static void Bind(Type tracker)
     {
-        if (version.Major != 2 || version.Minor != 1 || version.Build != 0 || version.Revision > 0)
-        {
-            reason = $"Unsupported DaCard version {version}. This build targets 2.1.0.";
-            return false;
-        }
-        if (client.GetType("DaCard.Client.CardTextureUsage") != null)
-        {
-            reason = "This DaCard build already contains the local texture fix.";
-            return false;
-        }
-        reason = null;
-        return true;
+        assign = Delegate.CreateDelegate(typeof(Action<Renderer, Material[]>), tracker, "Assign").Method;
+        snapshot = Delegate.CreateDelegate(typeof(Func<Renderer[]>), tracker, "Snapshot").Method;
     }
 
-    internal static void Install(Harmony harmony, Assembly client, Action<string> onError)
+    public static void Install(string owner, Assembly client, Type tracker)
     {
+        Bind(tracker);
+        var harmony = new Harmony(owner);
         var registry = client.GetType("DaCard.Client.CardRegistry", true);
         var stamp = client.GetType("DaCard.Client.CardStamp", true);
         var layers = client.GetType("DaCard.Client.CardLayers", true);
@@ -47,7 +42,6 @@ internal static class Hooks
         {
             harmony.Patch(apply, transpiler: new HarmonyMethod(typeof(Hooks), nameof(PatchApply)));
             harmony.Patch(collect, transpiler: new HarmonyMethod(typeof(Hooks), nameof(PatchCollection)));
-            CardTracker.StartTracking(onError);
         }
         catch
         {
@@ -66,10 +60,10 @@ internal static class Hooks
     }
 
     private static IEnumerable<CodeInstruction> PatchApply(IEnumerable<CodeInstruction> instructions)
-        => Redirect(instructions, Setter, ((Action<Renderer, Material[]>)CardTracker.Assign).Method);
+        => Redirect(instructions, Setter, assign);
 
     private static IEnumerable<CodeInstruction> PatchCollection(IEnumerable<CodeInstruction> instructions)
-        => Redirect(instructions, FindAll, ((Func<Renderer[]>)CardTracker.Snapshot).Method);
+        => Redirect(instructions, FindAll, snapshot);
 
     private static IEnumerable<CodeInstruction> Redirect(IEnumerable<CodeInstruction> instructions, MethodInfo from, MethodInfo to)
     {

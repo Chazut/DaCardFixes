@@ -9,7 +9,10 @@
   </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
-    <Reference Include="SPTarkov.Common;SPTarkov.DI;SPTarkov.Server.Core;SemanticVersioning;0Harmony">
+    <Compile Include="..\src\VersionGate.cs" Link="VersionGate.cs" />
+    <ProjectReference Include="..\patches\Fence\DaCardStutterFix.Fence.csproj" ReferenceOutputAssembly="false" />
+    <EmbeddedResource Include="..\patches\Fence\bin\$(Configuration)\$(TargetFramework)\DaCardStutterFix.Fence.dll" LogicalName="Patch.dll" />
+    <Reference Include="SPTarkov.Common;SPTarkov.DI;SPTarkov.Server.Core;SemanticVersioning">
       <HintPath>$(RuntimeDir)\%(Identity).dll</HintPath>
       <Private>false</Private>
     </Reference>

@@ -17,15 +17,39 @@ context.Resolving += (_, name) =>
 var server = context.LoadFromAssemblyPath(Path.Combine(runtime, "SPTarkov.Server.Core.dll"));
 var card = context.LoadFromAssemblyPath(Path.Combine(cardFolder, "DaCard.Server.dll"));
 var addon = context.LoadFromAssemblyPath(Path.GetFullPath(args[1]));
-var install = addon.GetType("DaCardStutterFix.Server.FenceCompatibility", true)!
-    .GetMethod("Install", BindingFlags.Static | BindingFlags.NonPublic)!;
+const string module = "DaCardStutterFix.Fence";
+VersionChecks.RejectMismatches(addon, card, module);
+var metadata = card.GetType("DaCard.Server.ModMetadata", true)!;
+var mod = server.GetType("SPTarkov.Server.Core.Models.Spt.Mod.SptMod", true)!;
+var entry = addon.GetType("DaCardStutterFix.Server.FenceCompatibility", true)!;
+var log = (TestLogger)DispatchProxy.Create(entry.GetConstructors().Single().GetParameters()[0].ParameterType, typeof(TestLogger));
+
+// Use the original metadata and SPT mod record. Simulate an update without changing files on disk.
+void Start(Assembly assembly, string overrideVersion = null)
+{
+    var info = Activator.CreateInstance(metadata)!;
+    var property = metadata.GetProperty("Version")!;
+    if (overrideVersion != null)
+        property.SetValue(info, Activator.CreateInstance(property.PropertyType, overrideVersion, false));
+    var record = Activator.CreateInstance(mod)!;
+    mod.GetProperty("ModMetadata")!.SetValue(record, info);
+    mod.GetProperty("Assemblies")!.SetValue(record, new[] { assembly });
+    var mods = Array.CreateInstance(mod, 1);
+    mods.SetValue(record, 0);
+    var service = Activator.CreateInstance(entry, log, mods);
+    ((Task)entry.GetMethod("OnLoadAsync")!.Invoke(service, [CancellationToken.None])!).GetAwaiter().GetResult();
+}
+
+Start(server);
+Start(card, "2.1.1");
+if (log.Warnings.Count != 2 || !log.Warnings.Last().Contains("2.1.1") || log.Activations != 0)
+    throw new Exception("Incompatible server accepted");
+VersionChecks.AssertUnloaded(module);
 var patch = card.GetType("DaCard.Server.CardTrading+FenceOffersPatch", true)!;
 var lookup = patch.GetMethod("GetTargetMethod", BindingFlags.Instance | BindingFlags.NonPublic)!;
 var instance = Activator.CreateInstance(patch, nonPublic: true);
 var version = server.GetName().Version!;
 bool multiple = version >= new Version(4, 1, 7, 0);
-bool Apply(Assembly asm) => (bool)install.Invoke(null, [asm])!;
-if (Apply(server)) throw new Exception("Unrelated assembly patched");
 if (multiple)
 {
     try
@@ -35,10 +59,30 @@ if (multiple)
     }
     catch (TargetInvocationException e) when (e.InnerException is AmbiguousMatchException) { }
 }
-if (Apply(card) != multiple || Apply(card)) throw new Exception("Unexpected installation count");
+Start(card);
+Start(card);
+if (log.Activations != (multiple ? 1 : 0) || log.Warnings.Count != 2)
+    throw new Exception("Unexpected installation count");
 var result = (MethodInfo)lookup.Invoke(instance, null)!;
 if (result.DeclaringType?.FullName != "SPTarkov.Server.Core.Services.Commerce.FenceService"
     || result.Name != "CreateAssorts" || result.ReturnType.Name != "CreateFenceAssortsResult"
     || result.GetParameters().Length != (multiple ? 3 : 2))
     throw new Exception("Unexpected target " + result);
 Console.WriteLine($"Passed on SPT {version}. DaCard selected {result}");
+
+public class TestLogger : DispatchProxy
+{
+    public readonly List<string> Warnings = [];
+    public int Activations;
+
+    protected override object Invoke(MethodInfo method, object[] args)
+    {
+        switch (method.Name)
+        {
+            case "Warning": Warnings.Add((string)args[0]); break;
+            case "Info": Activations++; break;
+            default: throw new Exception((string)args[0], args[1] as Exception);
+        }
+        return null;
+    }
+}

@@ -49,9 +49,6 @@ internal static class Lifecycle
     internal static void Run()
     {
         var fixture = typeof(CardLayers).Assembly;
-        Check(Hooks.Supports(new Version(2, 1, 0), fixture, out _), "2.1.0 rejected");
-        Check(!Hooks.Supports(new Version(2, 1, 1), fixture, out _), "Future version accepted");
-        Check(!Hooks.Supports(new Version(2, 0, 0), fixture, out _), "Old version accepted");
 
         for (int i = 0; i < 20000; i++) new GameObject().AddComponent<Renderer>();
         CardLayers.TexturesInUse();
@@ -59,7 +56,8 @@ internal static class Lifecycle
         CardLayers.Visits = Resources.Scans = 0;
         var errors = new List<string>();
         var harmony = new Harmony("com.chazut.dacardstutterfix.lifecycle");
-        Hooks.Install(harmony, fixture, errors.Add);
+        Hooks.Install(harmony.Id, fixture, typeof(CardTracker));
+        CardTracker.StartTracking(errors.Add);
         for (int i = 0; i < 12; i++) CardLayers.TexturesInUse();
         Check(Resources.Scans == 0 && CardLayers.Visits == 0, "Scene scanned with idle cache");
 

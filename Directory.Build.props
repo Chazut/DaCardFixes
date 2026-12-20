@@ -4,7 +4,7 @@
     <SptRoot Condition="'$(SptRoot)' == ''">C:\Games\SPT-4.1</SptRoot>
     <Core>$(SptRoot)\BepInEx\core</Core>
     <Managed>$(SptRoot)\EscapeFromTarkov_Data\Managed</Managed>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <Authors>Chazut</Authors>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>

@@ -7,8 +7,9 @@
     <Description>Restrict DaCard 2.1.0 texture checks to active card renderers.</Description>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="src\*.cs" />
-    <Reference Include="0Harmony" HintPath="$(Core)\0Harmony.dll" Private="false" />
+    <Compile Include="src\Plugin.cs;src\VersionGate.cs;src\CardTracker.cs" />
+    <ProjectReference Include="patches\Textures\DaCardStutterFix.Textures.csproj" ReferenceOutputAssembly="false" />
+    <EmbeddedResource Include="patches\Textures\bin\$(Configuration)\$(TargetFramework)\DaCardStutterFix.Textures.dll" LogicalName="Patch.dll" />
     <Reference Include="BepInEx" HintPath="$(Core)\BepInEx.dll" Private="false" />
     <Reference Include="UnityEngine" HintPath="$(Managed)\UnityEngine.dll" Private="false" />
     <Reference Include="UnityEngine.CoreModule" HintPath="$(Managed)\UnityEngine.CoreModule.dll" Private="false" />

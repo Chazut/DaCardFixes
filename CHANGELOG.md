@@ -1,3 +1,9 @@
+# 1.1.1 — Keep unsupported DaCard versions unpatched
+
+- Check the declared DaCard version and DLL version independently on each client and server.
+- Keep each Harmony module unloaded unless DaCard 2.1.0 and its matching DLL are present. Log detected versions when a check fails.
+- Keep the same two installation paths and the existing protection against applying the texture fix twice.
+
 # 1.1.0 — Fix DaCard startup on SPT 4.1.7
 
 - Added a server DLL that helps DaCard 2.1.0 select the correct Fence method at startup. Both original DaCard DLLs stay untouched.

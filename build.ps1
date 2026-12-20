@@ -33,6 +33,9 @@ if ($Test) {
 
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $version = [System.Reflection.AssemblyName]::GetAssemblyName($dll).Version.ToString(3)
+if ([System.Reflection.AssemblyName]::GetAssemblyName($serverDll).Version.ToString(3) -ne $version) {
+    throw 'Client and server addon versions must match.'
+}
 $artifacts = Join-Path $PSScriptRoot 'artifacts'
 $null = New-Item -ItemType Directory -Force -Path $artifacts
 $zip = Join-Path $artifacts "DaCard-Stutter-Fix-$version.zip"

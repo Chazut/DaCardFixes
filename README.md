@@ -1,6 +1,6 @@
 # DaCard Stutter Fix
 
-An unofficial addon by Chazut for [Guro's DaCard 2.1.0](https://sp-mod.com/mod/3090/dacard) on SPT 4.1. The client plugin targets a recurring hitch after loading or inspecting cards in any collection. Version 1.1.0 also fixes a server startup error on SPT 4.1.7.
+An unofficial addon by Chazut for [Guro's DaCard 2.1.0](https://sp-mod.com/mod/3090/dacard) on SPT 4.1. The client plugin targets a recurring hitch after loading or inspecting cards in any collection. The server component fixes a startup error on SPT 4.1.7.
 
 ## Installation
 
@@ -16,6 +16,12 @@ An unofficial addon by Chazut for [Guro's DaCard 2.1.0](https://sp-mod.com/mod/3
 Keep both original DaCard DLLs in place. If you have the earlier custom client with the fix built in, switch back to Guro's original 2.1.0 client before using the addon. The plugin recognizes that custom build and skips it.
 
 To uninstall, stop the game and server and remove both `DaCardStutterFix` folders listed above. This also removes the startup fix on SPT 4.1.7. The addon leaves profiles and collections untouched.
+
+## Version checks
+
+Each component checks its own local copy of DaCard at startup. The client reads BepInEx metadata and the server reads the mod registered by SPT. Both require the declared version `2.1.0` and the matching assembly version `2.1.0.0`. BepInEx can reject missing or older dependencies before running the client check.
+
+The loaders can list the addon while its fixes are inactive. If a check fails, the entry point logs `DaCard Stutter Fix disabled` and leaves its embedded Harmony module unloaded. After updating DaCard, wait for a compatible addon release. The server check runs locally to avoid imposing a version dependency on SPT's global mod validation.
 
 ## What changes
 
@@ -46,7 +52,7 @@ The script writes the release ZIP under `artifacts` and leaves the game director
 
 The client checks exercise Harmony with simulated Unity objects and 20,000 unrelated renderers. They cover activation, repeated application, clones, pooling, material replacement, destroyed components, errors and patch removal. They also run the transpilers against DaCard's client instructions and check BepInEx metadata.
 
-The server check loads the installed DaCard server DLL in a separate process. On SPT 4.1.7 it reproduces the ambiguous lookup, applies the fix and verifies the target. On 4.1.6 it checks that the original lookup still runs. These checks do not launch the game or measure frame times.
+Both test suites verify that missing, older, newer and inconsistent DaCard versions leave the patch modules unloaded. The server check runs the startup service with the original DaCard metadata and a simulated update. On SPT 4.1.7 it reproduces the ambiguous lookup, applies the fix and verifies the target. On 4.1.6 it checks that the original lookup still runs. These checks do not launch the game or measure frame times.
 
 ## In-game verification
 

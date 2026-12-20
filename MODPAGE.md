@@ -8,7 +8,7 @@ I ran into this while working on Tushonka Trading Cards. The timing was the clue
 
 **DaCard Stutter Fix** keeps track of active card models so DaCard can check those directly. The cleanup timer stays in place. DaCard can still free unused textures and rebuild them when you open a card again.
 
-**New in 1.1.0** — The ZIP also includes a server fix for DaCard 2.1.0 failing to start on **SPT 4.1.7**. The client fix is unchanged.
+**New in 1.1.1** — The client and server each check their local DaCard version before loading their fix. If you update DaCard, the affected fix stays off until you install a compatible release.
 
 - **Requires** [DaCard 2.1.0 by Guro](https://sp-mod.com/mod/3090/dacard) on **SPT 4.1**.
 - **Works with any DaCard collection.** You don't need Tushonka Trading Cards.
@@ -21,7 +21,7 @@ Thanks to [Guro](https://github.com/gurobase/DaCard) for DaCard. This unofficial
 ### Installation
 
 1. Close the game and server. Make sure the original **DaCard 2.1.0** client and server files are installed.
-2. Extract **DaCard-Stutter-Fix-1.1.0.zip** into your SPT game folder. You can overwrite version 1.0.0 of this addon.
+2. Extract **DaCard-Stutter-Fix-1.1.1.zip** into your SPT game folder. You can overwrite versions 1.0.0 and 1.1.0 of this addon.
 3. Start the server, then the game.
 
 **Running a separate server?** Install the `SPT_Runtime` folder only on the server and the `BepInEx` folder on each game client.
@@ -60,6 +60,10 @@ In a simulated scene with **20,000 unrelated renderers**, the original search vi
 I also checked the patch against the original DaCard 2.1.0 client DLL. These tests verify which objects the cleanup visits. The actual change in frame times will depend on your setup.
 
 ### Troubleshooting
+
+#### The addon is listed but the fix is disabled
+
+BepInEx and SPT can list the version checker even when the fix stays off. Look for `DaCard Stutter Fix disabled` in the relevant log. The checker requires DaCard **2.1.0** and DLL version **2.1.0.0**. BepInEx may also report a missing or outdated dependency before the client check runs.
 
 #### The client activation line is missing
 
