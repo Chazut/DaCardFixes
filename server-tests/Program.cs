@@ -17,16 +17,18 @@ context.Resolving += (_, name) =>
 var server = context.LoadFromAssemblyPath(Path.Combine(runtime, "SPTarkov.Server.Core.dll"));
 var card = context.LoadFromAssemblyPath(Path.Combine(cardFolder, "DaCard.Server.dll"));
 var addon = context.LoadFromAssemblyPath(Path.GetFullPath(args[1]));
-var addonType = addon.GetType("DaCardStutterFix.Server.ModMetadata", true)!;
+if (addon.GetName().Name != "DaCardFixes.Server")
+    throw new Exception("Unexpected server assembly name");
+var addonType = addon.GetType("DaCardFixes.Server.ModMetadata", true)!;
 var addonInfo = Activator.CreateInstance(addonType);
 if (addonType.GetProperty("Name")!.GetValue(addonInfo) as string != "DaCard Fixes" ||
-    addonType.GetProperty("ModGuid")!.GetValue(addonInfo) as string != "com.chazut.dacardstutterfix")
+    addonType.GetProperty("ModGuid")!.GetValue(addonInfo) as string != "com.chazut.dacardfixes")
     throw new Exception("Unexpected server display name or mod ID");
-const string module = "DaCardStutterFix.Fence";
+const string module = "DaCardFixes.Fence";
 VersionChecks.RejectMismatches(addon, card, module);
 var metadata = card.GetType("DaCard.Server.ModMetadata", true)!;
 var mod = server.GetType("SPTarkov.Server.Core.Models.Spt.Mod.SptMod", true)!;
-var entry = addon.GetType("DaCardStutterFix.Server.FenceCompatibility", true)!;
+var entry = addon.GetType("DaCardFixes.Server.FenceCompatibility", true)!;
 var log = (TestLogger)DispatchProxy.Create(entry.GetConstructors().Single().GetParameters()[0].ParameterType, typeof(TestLogger));
 
 // Use the original metadata and SPT mod record. Simulate an update without changing files on disk.

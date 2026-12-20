@@ -4,7 +4,7 @@ using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
 using SPTarkov.Server.Core.Models.Spt.Mod;
 
-namespace DaCardStutterFix.Server;
+namespace DaCardFixes.Server;
 
 public record ModMetadata : IModMetadata
 {
@@ -45,7 +45,7 @@ public sealed class FenceCompatibility(ISptLogger<FenceCompatibility> logger, IR
     {
         var patch = VersionGate.Load(card, declared, warn);
         if (patch == null) return false;
-        return (bool)patch.GetType("DaCardStutterFix.Server.FencePatch", true)!.GetMethod("Install")!
+        return (bool)patch.GetType("DaCardFixes.Server.FencePatch", true)!.GetMethod("Install")!
             .Invoke(null, [VersionGate.Id, card])!;
     }
 }

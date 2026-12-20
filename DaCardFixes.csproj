@@ -8,8 +8,8 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="src\Plugin.cs;src\VersionGate.cs;src\CardTracker.cs" />
-    <ProjectReference Include="patches\Textures\DaCardStutterFix.Textures.csproj" ReferenceOutputAssembly="false" />
-    <EmbeddedResource Include="patches\Textures\bin\$(Configuration)\$(TargetFramework)\DaCardStutterFix.Textures.dll" LogicalName="Patch.dll" />
+    <ProjectReference Include="patches\Textures\DaCardFixes.Textures.csproj" ReferenceOutputAssembly="false" />
+    <EmbeddedResource Include="patches\Textures\bin\$(Configuration)\$(TargetFramework)\DaCardFixes.Textures.dll" LogicalName="Patch.dll" />
     <Reference Include="BepInEx" HintPath="$(Core)\BepInEx.dll" Private="false" />
     <Reference Include="UnityEngine" HintPath="$(Managed)\UnityEngine.dll" Private="false" />
     <Reference Include="UnityEngine.CoreModule" HintPath="$(Managed)\UnityEngine.CoreModule.dll" Private="false" />

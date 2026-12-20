@@ -22,15 +22,15 @@ Thanks to [Guro](https://github.com/gurobase/DaCard) for DaCard. This unofficial
 ### Installation
 
 1. Close the game and server. Make sure the original **DaCard 2.1.0** client and server files are installed.
-2. Extract **DaCard-Fixes-1.0.0.zip** into your SPT game folder.
+2. Extract **DaCardFixes-1.0.0.zip** into your SPT game folder.
 3. Start the server, then the game.
 
 **Running a separate server?** Install the `SPT_Runtime` folder only on the server and the `BepInEx` folder on each game client.
 
-The ZIP adds two files. Their original `DaCardStutterFix` names let you overwrite an earlier build. Leave both original DaCard DLLs in place.
+The ZIP adds two files. Leave both original DaCard DLLs in place.
 
-- Client — `BepInEx/plugins/DaCardStutterFix/DaCardStutterFix.dll`
-- Server — `SPT_Runtime/user/mods/DaCardStutterFix/DaCardStutterFix.Server.dll`
+- Client — `BepInEx/plugins/DaCardFixes/DaCardFixes.dll`
+- Server — `SPT_Runtime/user/mods/DaCardFixes/DaCardFixes.Server.dll`
 
 #### Check that it's active
 
@@ -44,7 +44,7 @@ DaCard 2.1.0 texture fix active. Cleanup checks active card renderers only.
 
 #### Uninstall
 
-Close the game and server and remove both `DaCardStutterFix` folders listed above. Removing the server fix can bring back the startup error on SPT 4.1.7.
+Close the game and server and remove both `DaCardFixes` folders listed above. Removing the server fix can bring back the startup error on SPT 4.1.7.
 
 ### How it works
 

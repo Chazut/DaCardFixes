@@ -4,7 +4,7 @@ using SPTarkov.Server.Core.Models.Eft.Common.Tables;
 using SPTarkov.Server.Core.Models.Spt.Fence;
 using SPTarkov.Server.Core.Services.Commerce;
 
-namespace DaCardStutterFix.Server;
+namespace DaCardFixes.Server;
 
 internal static class FencePatch
 {

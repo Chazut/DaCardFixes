@@ -2,7 +2,7 @@ using System;
 using BepInEx;
 using BepInEx.Bootstrap;
 
-namespace DaCardStutterFix;
+namespace DaCardFixes;
 
 [BepInPlugin(VersionGate.Id, VersionGate.DisplayName, "1.0.0")]
 [BepInDependency(VersionGate.DaCardId, VersionGate.Required)]
@@ -24,7 +24,7 @@ public sealed class Plugin : BaseUnityPlugin
 
             // Unity must discover the component on startup for cloned card models.
             // Tracking stays off until both Harmony patches have succeeded.
-            patch.GetType("DaCardStutterFix.Hooks", true).GetMethod("Install")
+            patch.GetType("DaCardFixes.Hooks", true).GetMethod("Install")
                 .Invoke(null, new object[] { VersionGate.Id, assembly, typeof(CardTracker) });
             CardTracker.StartTracking(message => Logger.LogError(message));
             Logger.LogInfo($"DaCard {VersionGate.Required} texture fix active. Cleanup checks active card renderers only.");

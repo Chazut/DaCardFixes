@@ -14,10 +14,10 @@ function Build-AddonProject([string] $Project) {
     if ($LASTEXITCODE -ne 0) { throw "Build failed for $Project." }
 }
 
-Build-AddonProject 'DaCardStutterFix.csproj'
-Build-AddonProject 'server\DaCardStutterFix.Server.csproj'
-$dll = Join-Path $PSScriptRoot 'bin\Release\net472\DaCardStutterFix.dll'
-$serverDll = Join-Path $PSScriptRoot 'server\bin\Release\net10.0\DaCardStutterFix.Server.dll'
+Build-AddonProject 'DaCardFixes.csproj'
+Build-AddonProject 'server\DaCardFixes.Server.csproj'
+$dll = Join-Path $PSScriptRoot 'bin\Release\net472\DaCardFixes.dll'
+$serverDll = Join-Path $PSScriptRoot 'server\bin\Release\net10.0\DaCardFixes.Server.dll'
 if ($Test) {
     Build-AddonProject 'tests\Checks.csproj'
     $checks = Join-Path $PSScriptRoot 'tests\bin\Release\net472\Checks.exe'
@@ -38,9 +38,9 @@ if ([System.Reflection.AssemblyName]::GetAssemblyName($serverDll).Version.ToStri
 }
 $artifacts = Join-Path $PSScriptRoot 'artifacts'
 $null = New-Item -ItemType Directory -Force -Path $artifacts
-$zip = Join-Path $artifacts "DaCard-Fixes-$version.zip"
-$entry = 'BepInEx/plugins/DaCardStutterFix/DaCardStutterFix.dll'
-$serverEntry = 'SPT_Runtime/user/mods/DaCardStutterFix/DaCardStutterFix.Server.dll'
+$zip = Join-Path $artifacts "DaCardFixes-$version.zip"
+$entry = 'BepInEx/plugins/DaCardFixes/DaCardFixes.dll'
+$serverEntry = 'SPT_Runtime/user/mods/DaCardFixes/DaCardFixes.Server.dll'
 $stream = [System.IO.File]::Create($zip)
 try {
     $archive = [System.IO.Compression.ZipArchive]::new($stream, [System.IO.Compression.ZipArchiveMode]::Create)

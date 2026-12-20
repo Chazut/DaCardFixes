@@ -41,7 +41,7 @@ internal static class VersionChecks
     }
 
     internal static Assembly Load(Assembly entry, Assembly card, string declared, Action<string> warn)
-        => (Assembly)entry.GetType("DaCardStutterFix.VersionGate", true)
+        => (Assembly)entry.GetType("DaCardFixes.VersionGate", true)
             .GetMethod("Load", BindingFlags.Static | BindingFlags.NonPublic)
             .Invoke(null, new object[] { card, declared, warn });
 }

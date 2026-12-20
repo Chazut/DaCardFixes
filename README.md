@@ -5,17 +5,17 @@ An unofficial addon by Chazut for [Guro's DaCard 2.1.0](https://sp-mod.com/mod/3
 ## Installation
 
 1. Close the game and server. Install the original DaCard 2.1.0 client and server components.
-2. Extract **DaCard-Fixes-1.0.0.zip** into the SPT game directory. If you run a separate server, install the `SPT_Runtime` folder only on the server and the `BepInEx` folder on each game client.
+2. Extract **DaCardFixes-1.0.0.zip** into the SPT game directory. If you run a separate server, install the `SPT_Runtime` folder only on the server and the `BepInEx` folder on each game client.
 3. Start the server, then the game. Check the logs for the messages below.
 
 | Component | Installed file | Log message |
 | --- | --- | --- |
-| Client | `BepInEx/plugins/DaCardStutterFix/DaCardStutterFix.dll` | `DaCard 2.1.0 texture fix active` in `BepInEx/LogOutput.log` |
-| Server | `SPT_Runtime/user/mods/DaCardStutterFix/DaCardStutterFix.Server.dll` | `DaCard 2.1.0 Fence compatibility fix active` in the server log on SPT 4.1.7 |
+| Client | `BepInEx/plugins/DaCardFixes/DaCardFixes.dll` | `DaCard 2.1.0 texture fix active` in `BepInEx/LogOutput.log` |
+| Server | `SPT_Runtime/user/mods/DaCardFixes/DaCardFixes.Server.dll` | `DaCard 2.1.0 Fence compatibility fix active` in the server log on SPT 4.1.7 |
 
-The files keep the original `DaCardStutterFix` names so you can overwrite an earlier build. Keep both original DaCard DLLs in place. If you have the earlier custom client with the fix built in, switch back to Guro's original 2.1.0 client before using the addon. The plugin recognizes that custom build and skips it.
+Keep both original DaCard DLLs in place. If you have the earlier custom client with the fix built in, switch back to Guro's original 2.1.0 client before using the addon. The plugin recognizes that custom build and skips it.
 
-To uninstall, stop the game and server and remove both `DaCardStutterFix` folders listed above. This also removes the startup fix on SPT 4.1.7. The addon leaves profiles and collections untouched.
+To uninstall, stop the game and server and remove both `DaCardFixes` folders listed above. This also removes the startup fix on SPT 4.1.7. The addon leaves profiles and collections untouched.
 
 ## Version checks
 

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace DaCardStutterFix;
+namespace DaCardFixes;
 
 // Unity carries this component onto cloned inspect models and pooled copies.
 // Reacquire renderers on the current instance on every activation.

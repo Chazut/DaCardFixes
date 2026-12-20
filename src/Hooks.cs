@@ -6,7 +6,7 @@ using System.Reflection.Emit;
 using HarmonyLib;
 using UnityEngine;
 
-namespace DaCardStutterFix;
+namespace DaCardFixes;
 
 internal static class Hooks
 {

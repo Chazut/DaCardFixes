@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using DaCardStutterFix;
+using DaCardFixes;
 using HarmonyLib;
 using UnityEngine;
 using static Program;
@@ -55,7 +55,7 @@ internal static class Lifecycle
         Check(Resources.Scans == 1 && CardLayers.Visits == 20000, "Invalid baseline");
         CardLayers.Visits = Resources.Scans = 0;
         var errors = new List<string>();
-        var harmony = new Harmony("com.chazut.dacardstutterfix.lifecycle");
+        var harmony = new Harmony("com.chazut.dacardfixes.lifecycle");
         Hooks.Install(harmony.Id, fixture, typeof(CardTracker));
         CardTracker.StartTracking(errors.Add);
         for (int i = 0; i < 12; i++) CardLayers.TexturesInUse();

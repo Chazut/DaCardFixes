@@ -36,8 +36,9 @@ internal static class Program
     {
         var client = Assembly.LoadFrom(args[1]);
         var mod = Assembly.LoadFrom(args[2]);
+        Check(mod.GetName().Name == "DaCardFixes", "Unexpected client assembly name");
         Check(!mod.GetReferencedAssemblies().Any(a => a.Name.StartsWith("DaCard")), "Unexpected direct reference");
-        var metadata = mod.GetType("DaCardStutterFix.Plugin", true).GetCustomAttributesData();
+        var metadata = mod.GetType("DaCardFixes.Plugin", true).GetCustomAttributesData();
         var plugin = metadata.Single(a => a.AttributeType.Name == "BepInPlugin").ConstructorArguments;
         var dependency = metadata.Single(a => a.AttributeType.Name == "BepInDependency").ConstructorArguments;
         var targetPlugin = client.GetType("DaCard.Client.Plugin", true).GetCustomAttributes(false)
@@ -45,10 +46,10 @@ internal static class Program
         var declared = targetPlugin.GetType().GetProperty("Version").GetValue(targetPlugin).ToString();
         Check((string)dependency[0].Value == (string)targetPlugin.GetType().GetProperty("GUID").GetValue(targetPlugin), "Wrong dependency GUID");
         Check((string)dependency[1].Value == "2.1.0", "Wrong BepInEx minimum version");
-        Check((string)plugin[0].Value == "com.chazut.dacardstutterfix", "Client ID changed");
+        Check((string)plugin[0].Value == "com.chazut.dacardfixes", "Unexpected client ID");
         Check((string)plugin[1].Value == "DaCard Fixes", "Unexpected client display name");
         Check((string)plugin[2].Value == mod.GetName().Version.ToString(3), "Inconsistent addon version");
-        const string module = "DaCardStutterFix.Textures";
+        const string module = "DaCardFixes.Textures";
         VersionChecks.RejectMismatches(mod, client, module);
         var warnings = new List<string>();
         var patchModule = VersionChecks.Load(mod, client, declared, warnings.Add);
@@ -61,9 +62,9 @@ internal static class Program
             return;
         }
         Check(patchModule?.GetName().Name == module && warnings.Count == 0, "Unexpected version or patched build");
-        var type = patchModule.GetType("DaCardStutterFix.Hooks", true);
+        var type = patchModule.GetType("DaCardFixes.Hooks", true);
         Check(type.GetMethod("Install", new[] { typeof(string), typeof(Assembly), typeof(Type) }) != null, "Missing entry point");
-        type.GetMethod("Bind", flags).Invoke(null, new object[] { mod.GetType("DaCardStutterFix.CardTracker", true) });
+        type.GetMethod("Bind", flags).Invoke(null, new object[] { mod.GetType("DaCardFixes.CardTracker", true) });
         var methods = new[]
         {
             client.GetType("DaCard.Client.CardRegistry", true).GetMethod("Apply", flags),

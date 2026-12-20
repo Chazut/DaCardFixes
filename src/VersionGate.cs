@@ -6,14 +6,13 @@ using System.Reflection;
 using System.Runtime.Loader;
 #endif
 
-namespace DaCardStutterFix;
+namespace DaCardFixes;
 
 // Linked into both entry points. Neither has a static reference to the patch assembly.
 internal static class VersionGate
 {
     internal const string DisplayName = "DaCard Fixes";
-    // Keep the original mod ID and DLL paths so updates replace the existing installation.
-    internal const string Id = "com.chazut.dacardstutterfix";
+    internal const string Id = "com.chazut.dacardfixes";
     internal const string DaCardId = "com.guro.dacard";
     internal const string Required = "2.1.0";
     private static readonly Version BinaryVersion = new(Required + ".0");

@@ -56,7 +56,7 @@ internal sealed class GameObject
         var copy = new GameObject { activeInHierarchy = false };
         foreach (var r in All.OfType<Renderer>())
             copy.AddComponent<Renderer>().sharedMaterials = r.sharedMaterials.Select(m => new Material(m.Front, m.Back)).ToArray();
-        if (All.OfType<MonoBehaviour>().Any()) copy.AddComponent<DaCardStutterFix.CardTracker>();
+        if (All.OfType<MonoBehaviour>().Any()) copy.AddComponent<DaCardFixes.CardTracker>();
         copy.Toggle(activeInHierarchy);
         return copy;
     }
